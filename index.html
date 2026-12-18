@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Forecast</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #e3f2fd;
+            padding: 30px;
+        }
+
+        .weather {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Weather Forecast</h1>
+
+    <div class="weather">
+        <h2 id="city">Erode</h2>
+        <h1 id="temperature">Loading...</h1>
+        <p id="condition">Please wait...</p>
+        <p id="humidity"></p>
+    </div>
+
+    <script>
+        // Weather API URL
+        const url =
+        "https://api.open-meteo.com/v1/forecast?latitude=11.34&longitude=77.73&current=temperature_2m,relative_humidity_2m,weather_code";
+
+        // Fetch weather data
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+
+                // Extract JSON data
+                const weather = data.current;
+
+                // Display data using DOM manipulation
+                document.getElementById("temperature")
+                    .innerHTML = weather.temperature_2m + " °C";
+
+                document.getElementById("humidity")
+                    .innerHTML = "Humidity: " +
+                    weather.relative_humidity_2m + "%";
+
+                document.getElementById("condition")
+                    .innerHTML = "Weather Code: " +
+                    weather.weather_code;
+            })
+            .catch(error => {
+                document.getElementById("condition")
+                    .innerHTML = "Unable to retrieve weather data";
+                console.error(error);
+            });
+    </script>
+
+</body>
+</html>
